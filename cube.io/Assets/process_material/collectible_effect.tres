@@ -1,0 +1,40 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dy14xx6tl582w"]
+
+[sub_resource type="Curve" id="Curve_1hd22"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="CurveTexture" id="CurveTexture_72rcx"]
+curve = SubResource("Curve_1hd22")
+
+[sub_resource type="Curve" id="Curve_8qrwy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="CurveTexture" id="CurveTexture_gcju2"]
+curve = SubResource("Curve_8qrwy")
+
+[sub_resource type="Curve" id="Curve_bewan"]
+_data = [Vector2(0, 0.5168539), 0.0, 0.0, 0, 0, Vector2(0.4880952, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.022471905), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_tb22n"]
+curve = SubResource("Curve_bewan")
+
+[resource]
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.2, 0.2)
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, -180, -180)
+rotation_3d_max = Vector3(180, 180, 180)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+gravity = Vector3(0.01, -0.01, -0.01)
+scale_min = 0.79999995
+scale_curve = SubResource("CurveTexture_tb22n")
+color = Color(1, 1, 1, 0.40784314)
+alpha_curve = SubResource("CurveTexture_72rcx")
+emission_curve = SubResource("CurveTexture_gcju2")

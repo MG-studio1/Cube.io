@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpawnItem" format=3 uid="uid://btyyngm0q542v"]
+
+[ext_resource type="PackedScene" uid="uid://dfqhsiseurk3s" path="res://Collectibles/Scenes/overclock.tscn" id="1_dqtr6"]
+[ext_resource type="Script" uid="uid://besccnwf66vn" path="res://Spawner/scripts/spawn_item.gd" id="1_hvyhv"]
+
+[resource]
+script = ExtResource("1_hvyhv")
+item_scene = ExtResource("1_dqtr6")
+spawn_weight = 80.0
+metadata/_custom_type_script = "uid://besccnwf66vn"

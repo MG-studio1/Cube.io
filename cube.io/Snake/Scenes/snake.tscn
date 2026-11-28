@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://buurvi0kgus0i"]
+
+[ext_resource type="Script" uid="uid://5af8cvp8vlre" path="res://Snake/Scripts/00_snake.gd" id="1_7erqe"]
+[ext_resource type="ArrayMesh" uid="uid://jh4usldid480" path="res://Assets/meshes/body_A.tres" id="1_w7qgb"]
+[ext_resource type="Material" uid="uid://cqs4enkysj2mx" path="res://Assets/shaders/materials/cube_surface.tres" id="3_e0jqy"]
+[ext_resource type="Script" uid="uid://ddpute1ofq0rs" path="res://Snake/Scripts/01_movement_component.gd" id="3_orp2c"]
+[ext_resource type="Script" uid="uid://cpny7hpliufiv" path="res://Snake/Scripts/05_speed_component.gd" id="4_e0jqy"]
+[ext_resource type="Script" uid="uid://6yymg212g2xq" path="res://Snake/Scripts/02_input_component.gd" id="5_yx2ss"]
+[ext_resource type="Script" uid="uid://dpllkmhhxbgpm" path="res://Snake/Scripts/04_segment_component.gd" id="6_vduck"]
+[ext_resource type="PackedScene" uid="uid://cg6boa5af1n40" path="res://Snake/Scenes/segment.tscn" id="7_orp2c"]
+[ext_resource type="Script" uid="uid://dvidofpnow3rn" path="res://Snake/Scripts/03_health_component.gd" id="7_s6m3q"]
+[ext_resource type="Script" uid="uid://c3plyafnvsvh3" path="res://Snake/Scripts/06_vfx_component.gd" id="8_1p70b"]
+[ext_resource type="Script" uid="uid://cs0k4rlrqjx74" path="res://Snake/Scripts/08_navigation_component.gd" id="9_82pyn"]
+[ext_resource type="Script" uid="uid://clemc10sbnpam" path="res://Snake/Scripts/07_sfx_component.gd" id="10_edap4"]
+[ext_resource type="Script" uid="uid://lgcqt2hk3uxs" path="res://Camera/camera_pivot.gd" id="11_vqpxr"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cv3l0"]
+points = PackedVector3Array(0.25, 0.25, 0.1792776, 0.25, 0.19865897, 0.25, 0.25, 0.25, -0.17932655, 0.1792776, 0.25, 0.25, 0.25, -0.19919734, 0.25, 0.25, 0.19914839, -0.25, 0.1792776, 0.25, -0.25, -0.17932655, 0.25, 0.25, 0.25, -0.25, 0.1792776, 0.1792776, -0.25, 0.25, 0.25, -0.18426977, -0.25, -0.17932655, 0.25, -0.25, -0.25, 0.25, 0.1792776, -0.25, 0.19914839, 0.25, 0.25, -0.25, -0.17232773, -0.17932655, -0.25, 0.25, 0.18627644, -0.25, -0.25, -0.25, 0.19914839, -0.25, -0.25, 0.25, -0.17932655, -0.25, -0.19919734, 0.25, -0.25, -0.25, 0.1792776, -0.17232773, -0.25, -0.25, -0.25, -0.19425412, -0.25, -0.25, -0.25, -0.18632537)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lk2j4"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="snake" type="CharacterBody3D" unique_id=2066371029 node_paths=PackedStringArray("grid_movement", "segment_component", "input_component", "health_component", "vfx_component", "audio_component", "nav_assist_component", "speed_metric_component")]
+script = ExtResource("1_7erqe")
+grid_movement = NodePath("components/MovementComponent")
+segment_component = NodePath("components/SegmentComponent")
+input_component = NodePath("components/InputComponent")
+health_component = NodePath("components/HealthComponent")
+vfx_component = NodePath("components/VFXComponent")
+audio_component = NodePath("components/SFXComponent")
+nav_assist_component = NodePath("components/NavigationComponent")
+speed_metric_component = NodePath("components/SpeedMetricComponent")
+metadata/_custom_type_script = "uid://5af8cvp8vlre"
+
+[node name="collision_shape" type="CollisionShape3D" parent="." unique_id=1272953117]
+shape = SubResource("ConvexPolygonShape3D_cv3l0")
+
+[node name="body" type="MeshInstance3D" parent="." unique_id=1714683472]
+mesh = ExtResource("1_w7qgb")
+surface_material_override/0 = ExtResource("3_e0jqy")
+
+[node name="components" type="Node" parent="." unique_id=2086641797]
+
+[node name="MovementComponent" type="Node" parent="components" unique_id=1989801109]
+script = ExtResource("3_orp2c")
+metadata/_custom_type_script = "uid://ddpute1ofq0rs"
+
+[node name="SpeedMetricComponent" type="Node" parent="components" unique_id=1187377217]
+script = ExtResource("4_e0jqy")
+metadata/_custom_type_script = "uid://cpny7hpliufiv"
+
+[node name="InputComponent" type="Node" parent="components" unique_id=1428499587]
+script = ExtResource("5_yx2ss")
+metadata/_custom_type_script = "uid://6yymg212g2xq"
+
+[node name="SegmentComponent" type="Node" parent="components" unique_id=1501409138]
+script = ExtResource("6_vduck")
+segment_scene = ExtResource("7_orp2c")
+metadata/_custom_type_script = "uid://dpllkmhhxbgpm"
+
+[node name="HealthComponent" type="Node" parent="components" unique_id=1124708908]
+script = ExtResource("7_s6m3q")
+grace_period_time = 5.0
+metadata/_custom_type_script = "uid://dvidofpnow3rn"
+
+[node name="VFXComponent" type="Node" parent="components" unique_id=1595785096 node_paths=PackedStringArray("body")]
+script = ExtResource("8_1p70b")
+body = NodePath("../../body")
+metadata/_custom_type_script = "uid://c3plyafnvsvh3"
+
+[node name="SFXComponent" type="Node" parent="components" unique_id=238466678]
+script = ExtResource("10_edap4")
+metadata/_custom_type_script = "uid://clemc10sbnpam"
+
+[node name="NavigationComponent" type="Node3D" parent="components" unique_id=1490916323]
+script = ExtResource("9_82pyn")
+dot_mesh = SubResource("BoxMesh_lk2j4")
+metadata/_custom_type_script = "uid://cs0k4rlrqjx74"
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=285532102 node_paths=PackedStringArray("target", "camera")]
+script = ExtResource("11_vqpxr")
+target = NodePath("..")
+camera = NodePath("Camera3D")
+local_offset = Vector3(0, 0, 4)
+death_pan_angle = 135.0
+metadata/_custom_type_script = "uid://lgcqt2hk3uxs"
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1847942866]
+fov = 90.0

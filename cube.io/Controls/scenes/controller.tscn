@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://bbqiwmo56yx1m"]
+
+[ext_resource type="Script" uid="uid://ydjmljrj75dd" path="res://Controls/scripts/dynamic_controller.gd" id="1_bxmg5"]
+[ext_resource type="Texture2D" uid="uid://c6wqcop6fj2yt" path="res://Assets/icons/up_arrow.png" id="2_7nryi"]
+[ext_resource type="Texture2D" uid="uid://uedrdrwfewee" path="res://Assets/icons/left_arrow.png" id="3_ma0po"]
+
+[node name="controller" type="CanvasLayer" unique_id=777212972]
+
+[node name="dynamic_controller" type="Control" parent="." unique_id=2093267067 node_paths=PackedStringArray("layout_a_root", "layout_b_root")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bxmg5")
+layout_a_root = NodePath("layout_a")
+layout_b_root = NodePath("layout_b")
+
+[node name="layout_a" type="Control" parent="dynamic_controller" unique_id=618383746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="up_arrow_left" type="TextureButton" parent="dynamic_controller/layout_a" unique_id=740136738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.22
+anchor_right = 0.11
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="down_arrow_left" type="TextureButton" parent="dynamic_controller/layout_a" unique_id=782910031]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.275
+anchor_right = 0.11
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+flip_v = true
+
+[node name="left_arrow" type="TextureButton" parent="dynamic_controller/layout_a" unique_id=141591913]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.025
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("3_ma0po")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="up_arrow_right" type="TextureButton" parent="dynamic_controller/layout_a" unique_id=1713048317]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85
+anchor_top = 0.25
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="down_arrow_right" type="TextureButton" parent="dynamic_controller/layout_a" unique_id=935747808]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.775
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+flip_v = true
+
+[node name="right_arrow" type="TextureButton" parent="dynamic_controller/layout_a" unique_id=370553327]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("3_ma0po")
+ignore_texture_size = true
+stretch_mode = 3
+flip_h = true
+
+[node name="layout_b" type="Control" parent="dynamic_controller" unique_id=1874675947]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="up_arrow_left" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=341895586]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.22
+anchor_right = 0.11
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="down_arrow_left" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=730071055]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.275
+anchor_right = 0.11
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+flip_v = true
+
+[node name="left_arrow" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=1243680699]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.025
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("3_ma0po")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="left_arrow2" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=889931181]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.35
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("3_ma0po")
+ignore_texture_size = true
+stretch_mode = 3
+flip_h = true
+
+[node name="up_arrow_right" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=1928135965]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85
+anchor_top = 0.25
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="down_arrow_right" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=232465982]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.775
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("2_7nryi")
+ignore_texture_size = true
+stretch_mode = 3
+flip_v = true
+
+[node name="right_arrow" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=1797707041]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("3_ma0po")
+ignore_texture_size = true
+stretch_mode = 3
+flip_h = true
+
+[node name="right_arrow2" type="TextureButton" parent="dynamic_controller/layout_b" unique_id=1737410618]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.825
+anchor_top = 0.5
+anchor_right = 0.86
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("3_ma0po")
+ignore_texture_size = true
+stretch_mode = 3

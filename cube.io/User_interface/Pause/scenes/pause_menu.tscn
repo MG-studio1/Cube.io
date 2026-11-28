@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dp7t0k15crp0a"]
+
+[ext_resource type="Script" uid="uid://om7yia1gq26d" path="res://User_interface/Pause/scripts/pause_manager.gd" id="1_j0gnp"]
+[ext_resource type="Texture2D" uid="uid://dgg2c831n8lar" path="res://Assets/icons/pause.png" id="2_28pg7"]
+[ext_resource type="Script" uid="uid://djl4w4r65bbrr" path="res://User_interface/Pause/scripts/pause_menu.gd" id="3_7kt5a"]
+
+[node name="pause_menu" type="CanvasLayer" unique_id=1076876423 node_paths=PackedStringArray("pause_btn", "screen_dimmer", "countdown_label", "pause_menu")]
+layer = 2
+script = ExtResource("1_j0gnp")
+pause_btn = NodePath("pause_button")
+screen_dimmer = NodePath("screen_dimmer")
+countdown_label = NodePath("countdown_label")
+pause_menu = NodePath("pause_menu")
+
+[node name="screen_dimmer" type="ColorRect" parent="." unique_id=1992103758]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="pause_button" type="TextureButton" parent="." unique_id=264094550]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_bottom = 51.0
+grow_horizontal = 0
+texture_normal = ExtResource("2_28pg7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="countdown_label" type="Label" parent="." unique_id=747294862]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="pause_menu" type="Control" parent="." unique_id=1278012851 node_paths=PackedStringArray("pause_manager", "resume_btn", "restart_btn", "mainmenu_btn")]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_7kt5a")
+pause_manager = NodePath("..")
+resume_btn = NodePath("resume_btn")
+restart_btn = NodePath("restart_btn")
+mainmenu_btn = NodePath("quit_btn")
+
+[node name="Panel" type="Panel" parent="pause_menu" unique_id=1114915020]
+modulate = Color(0.9098039, 0, 0.105882354, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resume_btn" type="Button" parent="pause_menu" unique_id=1218219868]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 8.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Resume"
+
+[node name="restart_btn" type="Button" parent="pause_menu" unique_id=819741348]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -8.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Restart"
+
+[node name="quit_btn" type="Button" parent="pause_menu" unique_id=268436698]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Mainmenu"

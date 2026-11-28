@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b0652bw8q60bm"]
+
+[ext_resource type="ArrayMesh" uid="uid://jh4usldid480" path="res://Assets/meshes/body_A.tres" id="1_otxhl"]
+[ext_resource type="Script" uid="uid://5h8ubk743ob" path="res://Collectibles/scripts/00_collectable.gd" id="1_wdk31"]
+[ext_resource type="Script" uid="uid://cigb1t5uj6brm" path="res://Collectibles/scripts/04_stasis.gd" id="2_o60ps"]
+[ext_resource type="Material" uid="uid://dy14xx6tl582w" path="res://Assets/process_material/collectible_effect.tres" id="4_0l2n2"]
+[ext_resource type="Material" uid="uid://ba0fif2cm6obp" path="res://Collectibles/res_data/stasis.tres" id="4_o60ps"]
+
+[sub_resource type="Resource" id="Resource_lk2j4"]
+script = ExtResource("2_o60ps")
+metadata/_custom_type_script = "uid://cigb1t5uj6brm"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o60ps"]
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0l2n2"]
+material = ExtResource("4_o60ps")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="stasis" type="Area3D" unique_id=742358252 node_paths=PackedStringArray("particles", "powerup_mesh")]
+script = ExtResource("1_wdk31")
+ability = SubResource("Resource_lk2j4")
+particles = NodePath("GPUParticles3D")
+powerup_mesh = NodePath("powerup_mesh")
+center_color = Color(0.7647059, 0.078431375, 0.6784314, 1)
+edge_color = Color(0.57254905, 0.05882353, 0.5137255, 1)
+metadata/_custom_type_script = "uid://5h8ubk743ob"
+
+[node name="powerup_mesh" type="MeshInstance3D" parent="." unique_id=611404361]
+mesh = ExtResource("1_otxhl")
+surface_material_override/0 = ExtResource("4_o60ps")
+
+[node name="collision_shape" type="CollisionShape3D" parent="." unique_id=411100642]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+shape = SubResource("BoxShape3D_o60ps")
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=1999084411]
+aabb = AABB(-0.25, -0.25, -0.25, 0.5, 0.5, 0.5)
+enable_node_path = NodePath("")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=80898884]
+emitting = false
+amount = 32
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = ExtResource("4_0l2n2")
+draw_pass_1 = SubResource("BoxMesh_0l2n2")

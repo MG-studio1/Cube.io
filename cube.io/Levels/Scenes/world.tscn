@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://2ff81hrgnr28"]
+
+[ext_resource type="PackedScene" uid="uid://buurvi0kgus0i" path="res://Snake/Scenes/snake.tscn" id="2_acf84"]
+[ext_resource type="Script" uid="uid://usaehmnc7jxe" path="res://Spawner/scripts/spawner.gd" id="3_uw6mu"]
+[ext_resource type="Script" uid="uid://besccnwf66vn" path="res://Spawner/scripts/spawn_item.gd" id="4_g75pg"]
+[ext_resource type="Resource" uid="uid://bd22v6viterdm" path="res://Spawner/res_data/mass_synth.tres" id="5_nfkkc"]
+[ext_resource type="Resource" uid="uid://btyyngm0q542v" path="res://Spawner/res_data/overclock.tres" id="6_kf15k"]
+[ext_resource type="Resource" uid="uid://s4vvs6ve0mu1" path="res://Spawner/res_data/stasis.tres" id="7_kwjkv"]
+[ext_resource type="PackedScene" uid="uid://dp7t0k15crp0a" path="res://User_interface/Pause/scenes/pause_menu.tscn" id="8_nfkkc"]
+[ext_resource type="Resource" uid="uid://c4kmidxolbuv0" path="res://Spawner/res_data/purge.tres" id="8_xpk4i"]
+[ext_resource type="PackedScene" uid="uid://b1hcoak14cli1" path="res://User_interface/Gameover/scenes/gameover_menu.tscn" id="9_kf15k"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6hy35"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_acf84"]
+sky_material = SubResource("ProceduralSkyMaterial_6hy35")
+
+[sub_resource type="Environment" id="Environment_uw6mu"]
+background_mode = 1
+sky = SubResource("Sky_acf84")
+tonemap_mode = 2
+glow_enabled = true
+glow_bloom = 1.0
+glow_hdr_scale = 4.0
+
+[node name="World" type="Node3D" unique_id=1401213470]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2080328364]
+environment = SubResource("Environment_uw6mu")
+
+[node name="snake" parent="." unique_id=2066371029 instance=ExtResource("2_acf84")]
+
+[node name="Spawner" type="Node3D" parent="." unique_id=516973053]
+script = ExtResource("3_uw6mu")
+spawn_pool = Array[ExtResource("4_g75pg")]([ExtResource("5_nfkkc"), ExtResource("6_kf15k"), ExtResource("7_kwjkv"), ExtResource("8_xpk4i")])
+metadata/_custom_type_script = "uid://usaehmnc7jxe"
+
+[node name="pause_menu" parent="." unique_id=1076876423 instance=ExtResource("8_nfkkc")]
+
+[node name="gameover_menu" parent="." unique_id=245269364 instance=ExtResource("9_kf15k")]
+layer = 3

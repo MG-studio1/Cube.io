@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bhjtnbmldeb7s"]
+
+[ext_resource type="Shader" uid="uid://88vqu3npffl5" path="res://Assets/shaders/scripts/grid_wall.gdshader" id="1_1tur1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_1tur1")
+shader_parameter/line_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/bg_color = Color(0.067, 0.067, 0.067, 1)
+shader_parameter/cell_size = 0.05

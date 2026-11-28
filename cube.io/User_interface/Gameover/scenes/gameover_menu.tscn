@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://b1hcoak14cli1"]
+
+[ext_resource type="Script" uid="uid://soh2ejjder2s" path="res://User_interface/Gameover/script/gameover_menu.gd" id="1_buw34"]
+
+[node name="gameover_menu" type="CanvasLayer" unique_id=245269364 node_paths=PackedStringArray("screen_dimmer", "menu_root", "cause_label", "restart_btn", "revive_btn", "quit_btn", "countdown_label")]
+script = ExtResource("1_buw34")
+eligible_cells = 25
+screen_dimmer = NodePath("screen_dimmer")
+menu_root = NodePath("menu_root")
+cause_label = NodePath("menu_root/cause_label")
+restart_btn = NodePath("menu_root/restart_btn")
+revive_btn = NodePath("menu_root/revive_btn")
+quit_btn = NodePath("menu_root/quit_btn")
+countdown_label = NodePath("countdown_label")
+
+[node name="screen_dimmer" type="ColorRect" parent="." unique_id=255541712]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.88235295)
+
+[node name="countdown_label" type="Label" parent="." unique_id=738926154]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -17.5
+offset_right = 20.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Go!"
+
+[node name="menu_root" type="Control" parent="." unique_id=143856666]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="menu_root" unique_id=752181139]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="restart_btn" type="Button" parent="menu_root" unique_id=2000898739]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -36.0
+offset_right = 79.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Restart"
+
+[node name="revive_btn" type="Button" parent="menu_root" unique_id=604365620]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -35.5
+offset_top = -36.0
+offset_right = 35.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Revive"
+
+[node name="quit_btn" type="Button" parent="menu_root" unique_id=760490433]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Mainmenu"
+
+[node name="cause_label" type="Label" parent="menu_root" unique_id=1102790127]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = -129.0
+offset_right = 20.0
+offset_bottom = -87.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1

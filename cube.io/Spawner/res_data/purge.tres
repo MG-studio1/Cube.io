@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpawnItem" format=3 uid="uid://c4kmidxolbuv0"]
+
+[ext_resource type="Script" uid="uid://besccnwf66vn" path="res://Spawner/scripts/spawn_item.gd" id="1_5nam6"]
+[ext_resource type="PackedScene" uid="uid://cjyte1duc1ivw" path="res://Collectibles/Scenes/purge.tscn" id="1_riag6"]
+
+[resource]
+script = ExtResource("1_5nam6")
+item_scene = ExtResource("1_riag6")
+spawn_weight = 40.0
+metadata/_custom_type_script = "uid://besccnwf66vn"

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://0tuynk3b3mfp"]
+
+[ext_resource type="Script" uid="uid://5h8ubk743ob" path="res://Collectibles/scripts/00_collectable.gd" id="1_62agp"]
+[ext_resource type="ArrayMesh" uid="uid://jh4usldid480" path="res://Assets/meshes/body_A.tres" id="1_h0tub"]
+[ext_resource type="Script" uid="uid://d0qhn11u2l73n" path="res://Collectibles/scripts/02_mass_synth.gd" id="2_oacyg"]
+[ext_resource type="Material" uid="uid://dy14xx6tl582w" path="res://Assets/process_material/collectible_effect.tres" id="4_8vwdd"]
+[ext_resource type="Material" uid="uid://tbadd8nf7p1k" path="res://Collectibles/res_data/mass_synth.tres" id="4_ciwfo"]
+
+[sub_resource type="Resource" id="Resource_lk2j4"]
+script = ExtResource("2_oacyg")
+metadata/_custom_type_script = "uid://d0qhn11u2l73n"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vwdd"]
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qxntp"]
+material = ExtResource("4_ciwfo")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="mass_synth" type="Area3D" unique_id=761617352 node_paths=PackedStringArray("particles", "powerup_mesh")]
+script = ExtResource("1_62agp")
+ability = SubResource("Resource_lk2j4")
+particles = NodePath("GPUParticles3D")
+powerup_mesh = NodePath("powerup_mesh")
+center_color = Color(0.003921569, 0.4, 0.7411765, 1)
+edge_color = Color(0.030894166, 0.29927483, 0.5751345, 1)
+metadata/_custom_type_script = "uid://5h8ubk743ob"
+
+[node name="powerup_mesh" type="MeshInstance3D" parent="." unique_id=611404361]
+mesh = ExtResource("1_h0tub")
+surface_material_override/0 = ExtResource("4_ciwfo")
+
+[node name="collision_shape" type="CollisionShape3D" parent="." unique_id=2092404844]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+shape = SubResource("BoxShape3D_8vwdd")
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=1283462330]
+aabb = AABB(-0.25, -0.25, -0.25, 0.5, 0.5, 0.5)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1816470640]
+emitting = false
+amount = 32
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = ExtResource("4_8vwdd")
+draw_pass_1 = SubResource("BoxMesh_qxntp")

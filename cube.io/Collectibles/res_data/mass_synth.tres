@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://tbadd8nf7p1k"]
+
+[ext_resource type="Shader" uid="uid://dleir307rxg6o" path="res://Assets/shaders/scripts/cube_surface.gdshader" id="1_4o72t"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4o72t")
+shader_parameter/center_color = Color(0.105882354, 0.4745098, 0.87058824, 1)
+shader_parameter/edge_color = Color(0.003921569, 0.38039216, 0.5372549, 1)
+shader_parameter/falloff = 3.5
