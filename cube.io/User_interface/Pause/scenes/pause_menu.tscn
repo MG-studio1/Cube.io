@@ -63,6 +63,7 @@ pause_manager = NodePath("..")
 resume_btn = NodePath("resume_btn")
 restart_btn = NodePath("restart_btn")
 mainmenu_btn = NodePath("quit_btn")
+mainmenu_scene_path = "uid://b07ogtdxmoakx"
 
 [node name="Panel" type="Panel" parent="pause_menu" unique_id=1114915020]
 modulate = Color(0.9098039, 0, 0.105882354, 1)

@@ -62,5 +62,10 @@ text = "Quit"
 [node name="CarouselContainer" type="Node2D" parent="." unique_id=747221062 node_paths=PackedStringArray("position_offset_node")]
 script = ExtResource("1_sichn")
 infinite_loop = true
+wraparound_enabled = true
+wraparound_height = 0.0
+opacity_strength = 0.75
+scale_strength = 0.5
+follow_button_focus = true
 position_offset_node = NodePath("../pos_offset_node")
 metadata/_custom_type_script = "uid://dkavj5mribtox"

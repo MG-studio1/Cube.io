@@ -2,7 +2,6 @@ class_name NavigationComponent extends Node3D
 
 @export_category("Trail Visuals")
 @export var dot_mesh: Mesh
-@export var dot_color: Color = Color(0.585, 0.585, 0.585, 1.0) # Neon Green
 @export var dot_material:ShaderMaterial
 @export var dot_size: float = 0.2
 @export var dot_spacing: float = 0.4 # Lower = more dense line
@@ -12,10 +11,10 @@ var _dots: Array[MeshInstance3D] = []
 
 
 func process_navigation(body: CharacterBody3D, cell_size: float) -> void:
-	#if allow_nav == false:
-	#	hide_all_dots()
-	#	_dots.clear()
-	#	return
+	if not allow_nav :
+		hide_all_dots()
+		_dots.clear()
+		return
 	var powerups = get_tree().get_nodes_in_group("powerups")
 	if powerups.is_empty():
 		hide_all_dots()

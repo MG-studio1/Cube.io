@@ -12,6 +12,7 @@ restart_btn = NodePath("menu_root/restart_btn")
 revive_btn = NodePath("menu_root/revive_btn")
 quit_btn = NodePath("menu_root/quit_btn")
 countdown_label = NodePath("countdown_label")
+mainmenu_scene_path = "uid://b07ogtdxmoakx"
 
 [node name="screen_dimmer" type="ColorRect" parent="." unique_id=255541712]
 visible = false

@@ -5,6 +5,7 @@ extends Control
 @export var resume_btn:Button
 @export var restart_btn:Button
 @export var mainmenu_btn:Button
+@export_file("*.tscn") var mainmenu_scene_path: String
 
 
 func _ready() -> void:
@@ -20,4 +21,4 @@ func restart_game() -> void:
 	ActiveScreen.reload_current_scene()
 
 func quit_game() -> void:
-	pass
+	ActiveScreen.change_scene(mainmenu_scene_path)

@@ -8,6 +8,7 @@ extends CanvasLayer
 @export var revive_btn:Button
 @export var quit_btn:Button
 @export var countdown_label:Label
+@export_file("*.tscn") var mainmenu_scene_path: String
 
 var menu_tween:Tween
 var menu_visible_pos:Vector2
@@ -27,6 +28,7 @@ func _ready() -> void:
 	
 	if restart_btn:restart_btn.pressed.connect(restart_game)
 	if revive_btn:revive_btn.pressed.connect(revive_snake)
+	if quit_btn:quit_btn.pressed.connect(quit_game)
 	
 	EventBus.player_died.connect(on_gameover)
 
@@ -96,3 +98,6 @@ func panel_effect(is_paused: bool) -> Tween:
 		menu_tween.tween_property(menu_root, "position", menu_hidden_pos, 0.5)
 		menu_tween.tween_callback(menu_root.hide)
 	return menu_tween
+
+func quit_game() -> void:
+	ActiveScreen.change_scene(mainmenu_scene_path)
