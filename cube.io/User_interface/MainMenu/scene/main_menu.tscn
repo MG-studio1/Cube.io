@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b07ogtdxmoakx"]
+
+[ext_resource type="Script" uid="uid://msl6k3qr78qu" path="res://User_interface/MainMenu/script/main_menu.gd" id="1_jxmlj"]
+[ext_resource type="Script" uid="uid://dkavj5mribtox" path="res://User_interface/components/carousel.gd" id="1_sichn"]
+
+[node name="MainMenu" type="Control" unique_id=1388829852 node_paths=PackedStringArray("start_btn", "quit_btn")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jxmlj")
+start_btn = NodePath("pos_offset_node/start")
+quit_btn = NodePath("pos_offset_node/quit")
+gameplay_scene_path = "uid://2ff81hrgnr28"
+
+[node name="pos_offset_node" type="Control" parent="." unique_id=161836945]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="start" type="Button" parent="pos_offset_node" unique_id=1883447729]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Start"
+
+[node name="settings" type="Button" parent="pos_offset_node" unique_id=1505325822]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Settings"
+
+[node name="scoreboard" type="Button" parent="pos_offset_node" unique_id=1964416809]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Scoreboard"
+
+[node name="quit" type="Button" parent="pos_offset_node" unique_id=256785336]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Quit"
+
+[node name="CarouselContainer" type="Node2D" parent="." unique_id=747221062 node_paths=PackedStringArray("position_offset_node")]
+script = ExtResource("1_sichn")
+infinite_loop = true
+position_offset_node = NodePath("../pos_offset_node")
+metadata/_custom_type_script = "uid://dkavj5mribtox"
