@@ -13,12 +13,10 @@
 [ext_resource type="Script" uid="uid://cs0k4rlrqjx74" path="res://Snake/Scripts/08_navigation_component.gd" id="9_82pyn"]
 [ext_resource type="Script" uid="uid://clemc10sbnpam" path="res://Snake/Scripts/07_sfx_component.gd" id="10_edap4"]
 [ext_resource type="Script" uid="uid://lgcqt2hk3uxs" path="res://Camera/camera_pivot.gd" id="11_vqpxr"]
+[ext_resource type="Material" uid="uid://bhjtnbmldeb7s" path="res://Assets/shaders/materials/grid_wall.tres" id="13_yx2ss"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cv3l0"]
 points = PackedVector3Array(0.25, 0.25, 0.1792776, 0.25, 0.19865897, 0.25, 0.25, 0.25, -0.17932655, 0.1792776, 0.25, 0.25, 0.25, -0.19919734, 0.25, 0.25, 0.19914839, -0.25, 0.1792776, 0.25, -0.25, -0.17932655, 0.25, 0.25, 0.25, -0.25, 0.1792776, 0.1792776, -0.25, 0.25, 0.25, -0.18426977, -0.25, -0.17932655, 0.25, -0.25, -0.25, 0.25, 0.1792776, -0.25, 0.19914839, 0.25, 0.25, -0.25, -0.17232773, -0.17932655, -0.25, 0.25, 0.18627644, -0.25, -0.25, -0.25, 0.19914839, -0.25, -0.25, 0.25, -0.17932655, -0.25, -0.19919734, 0.25, -0.25, -0.25, 0.1792776, -0.17232773, -0.25, -0.25, -0.25, -0.19425412, -0.25, -0.25, -0.25, -0.18632537)
-
-[sub_resource type="BoxMesh" id="BoxMesh_lk2j4"]
-size = Vector3(0.1, 0.1, 0.1)
 
 [node name="snake" type="CharacterBody3D" unique_id=2066371029 node_paths=PackedStringArray("grid_movement", "segment_component", "input_component", "health_component", "vfx_component", "audio_component", "nav_assist_component", "speed_metric_component")]
 script = ExtResource("1_7erqe")
@@ -74,7 +72,11 @@ metadata/_custom_type_script = "uid://clemc10sbnpam"
 
 [node name="NavigationComponent" type="Node3D" parent="components" unique_id=1490916323]
 script = ExtResource("9_82pyn")
-dot_mesh = SubResource("BoxMesh_lk2j4")
+dot_mesh = ExtResource("1_w7qgb")
+dot_material = ExtResource("13_yx2ss")
+dot_size = 0.05
+dot_spacing = 0.1
+allow_nav = true
 metadata/_custom_type_script = "uid://cs0k4rlrqjx74"
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=285532102 node_paths=PackedStringArray("target", "camera")]

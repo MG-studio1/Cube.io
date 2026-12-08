@@ -17,7 +17,7 @@ size = Vector3(0.45, 0.45, 0.45)
 material = ExtResource("4_t1pcy")
 size = Vector3(0.1, 0.1, 0.1)
 
-[node name="overclock" type="Area3D" unique_id=407670394 node_paths=PackedStringArray("particles", "powerup_mesh")]
+[node name="overclock" type="Area3D" unique_id=407670394 node_paths=PackedStringArray("particles", "powerup_mesh") groups=["powerups"]]
 script = ExtResource("1_ra5iq")
 ability = SubResource("Resource_lk2j4")
 particles = NodePath("GPUParticles3D")

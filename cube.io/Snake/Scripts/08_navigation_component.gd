@@ -3,25 +3,19 @@ class_name NavigationComponent extends Node3D
 @export_category("Trail Visuals")
 @export var dot_mesh: Mesh
 @export var dot_color: Color = Color(0.585, 0.585, 0.585, 1.0) # Neon Green
+@export var dot_material:ShaderMaterial
 @export var dot_size: float = 0.2
 @export var dot_spacing: float = 0.4 # Lower = more dense line
+@export var allow_nav:bool = false
 
 var _dots: Array[MeshInstance3D] = []
-var _material: StandardMaterial3D
 
-func _ready() -> void:
-	_material = StandardMaterial3D.new()
-	_material.albedo_color = dot_color
-	_material.emission_enabled = true
-	_material.emission = dot_color
-	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 func process_navigation(body: CharacterBody3D, cell_size: float) -> void:
-	var allow:bool = false
-	if !allow:
-		hide_all_dots()
-		_dots.clear()
-		return
+	#if allow_nav == false:
+	#	hide_all_dots()
+	#	_dots.clear()
+	#	return
 	var powerups = get_tree().get_nodes_in_group("powerups")
 	if powerups.is_empty():
 		hide_all_dots()
@@ -112,7 +106,7 @@ func get_or_create_dot(index: int) -> MeshInstance3D:
 	if index >= _dots.size():
 		var dot = MeshInstance3D.new()
 		dot.mesh = dot_mesh
-		dot.material_override = _material
+		dot.material_override = dot_material
 		dot.scale = Vector3.ONE * dot_size
 		dot.top_level = true # Frees the dot from the snake's local rotation
 		dot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
