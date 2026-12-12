@@ -14,6 +14,7 @@ signal grow_segment
 @export var audio_component: SFXComponent
 @export var nav_assist_component: NavigationComponent
 @export var speed_metric_component: SpeedMetricComponent
+@export var length_tracker_component: LengthTrackerComponent
 
 @export_group("Body Properties")
 @export var speed: float = 2.0:
@@ -29,7 +30,6 @@ var cell_size: float = Global.cell_size:
 		if is_inside_tree() and segment_component:
 			segment_component.update_segment_properties(speed, cell_size)
 
-var length:float = 2.0
 var cells_traveled: int = 0
 
 func _ready() -> void:
@@ -57,23 +57,19 @@ func components_reload():
 	if segment_component and grid_movement:
 		segment_component.initialize_history(global_transform)
 		segment_component.spawn_initial_tail.call_deferred(get_parent(), grid_movement.current_cell, speed, cell_size)
-	
-	if segment_component:
-		length = (segment_component.initial_segment_size + 1) * 0.5
 
 func _physics_process(delta: float) -> void:
 	if health_component and health_component.is_dead:
 		return
 	
-	if speed_metric_component and segment_component:
-		speed = speed_metric_component.process_speed(delta,length)
+	if speed_metric_component and segment_component and length_tracker_component:
+		speed = speed_metric_component.process_speed(delta,length_tracker_component.current_length)
 		segment_component.update_segment_properties(speed,cell_size)
 	
 	ActiveScreen.debug_panel.add_property("Snake_Speed",speed,2)
 	
 	if segment_component:
 		segment_component.process_segment_interpolation(delta)
-		length = (segment_component.active_segments.size() + 1) * 0.5
 	
 	if grid_movement:
 		grid_movement.process_movement(delta, self, speed, cell_size)
@@ -114,9 +110,10 @@ func on_turn_requested(direction: Vector3) -> void:
 
 func segment_grow() -> void:
 	if segment_component and vfx_component:
-		await vfx_component.run_digestion_sequence(segment_component.active_segments)
+		vfx_component.run_digestion_sequence(segment_component.active_segments)
 		segment_component.spawn_segment(get_parent(), speed, cell_size)
-		length = (segment_component.active_segments.size()+ 1) * 0.5
+		if length_tracker_component:
+			length_tracker_component.on_segments_added()
 
 func on_game_over_triggered(cause: String) -> void:
 	EventBus.player_died.emit(cells_traveled,cause)
@@ -135,9 +132,10 @@ func _apply_deceleration(amount: float) -> void:
 
 func amputate_segments(count: int) -> void:
 	if segment_component and vfx_component:
-		await vfx_component.run_digestion_sequence(segment_component.active_segments)
+		vfx_component.run_digestion_sequence(segment_component.active_segments)
 		segment_component.amputate_segments(count)
-		length = (segment_component.active_segments.size() + 1) * 0.5
+		if length_tracker_component:
+			length_tracker_component.on_segments_removed(count)
 
 func on_revive_executed(rewind_cells: int = 5) -> void:
 	if not health_component or not health_component.is_dead:

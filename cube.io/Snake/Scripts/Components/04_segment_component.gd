@@ -4,11 +4,14 @@ class_name SegmentComponent extends Node
 @export var segment_scene: PackedScene
 @export var initial_segment_size: int = 3
 
+@export var length_tracker_component:LengthTrackerComponent
+
 var active_segments: Array[Node3D] = []
 var trail_history: Array[Transform3D] = []
 
 func initialize_history(start_transform: Transform3D) -> void:
 	trail_history.append(start_transform)
+	
 
 func spawn_initial_tail(parent_node: Node, start_pos: Vector3, speed: float, cell_size: float) -> void:
 	if not segment_scene:
@@ -20,6 +23,9 @@ func spawn_initial_tail(parent_node: Node, start_pos: Vector3, speed: float, cel
 		parent_node.add_child(new_segment)
 		new_segment.global_position = start_pos
 		active_segments.append(new_segment)
+	
+	if length_tracker_component:
+		length_tracker_component.initialize(active_segments.size())
 
 func record_history(head_transform: Transform3D) -> void:
 	trail_history.push_front(head_transform)
