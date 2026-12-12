@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cg6boa5af1n40"]
 
 [ext_resource type="ArrayMesh" uid="uid://jh4usldid480" path="res://Assets/meshes/body_A.tres" id="1_tnvet"]
-[ext_resource type="Script" uid="uid://bo27t8f8ybo8v" path="res://Snake/Scripts/00_segment.gd" id="1_ybeme"]
+[ext_resource type="Script" uid="uid://bo27t8f8ybo8v" path="res://Snake/Scripts/Components/00_segment.gd" id="1_ybeme"]
 [ext_resource type="Material" uid="uid://cqs4enkysj2mx" path="res://Assets/shaders/materials/cube_surface.tres" id="3_aojeu"]
 
 [node name="Segment" type="Node3D" unique_id=1470232939 node_paths=PackedStringArray("body")]
