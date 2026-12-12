@@ -40,6 +40,8 @@ func get_nearest_node(origin: Vector3, nodes: Array[Node]) -> Node3D:
 	return nearest
 
 func draw_grid_route(body: CharacterBody3D, target: Node3D, cell_size: float) -> void:
+	if target is Powerup3d:
+		set_material_property(target)
 	# 1. Setup the starting coordinates
 	var current_cell = Global.snap_to_grid(body.global_position)
 	var target_cell = Global.snap_to_grid(target.global_position)
@@ -91,7 +93,7 @@ func draw_grid_route(body: CharacterBody3D, target: Node3D, cell_size: float) ->
 		var num_dots_in_segment = max(1, int(segment_length / dot_spacing))
 		
 		for j in range(num_dots_in_segment):
-			var dot = get_or_create_dot(active_dot_index)
+			var dot = get_or_create_dot(active_dot_index,dot_material)
 			var fraction = float(j) / float(num_dots_in_segment)
 			dot.global_position = p1.lerp(p2, fraction)
 			dot.show()
@@ -102,11 +104,11 @@ func draw_grid_route(body: CharacterBody3D, target: Node3D, cell_size: float) ->
 		_dots[i].hide()
 
 # Dynamic Object Pool: Expands automatically based on route length
-func get_or_create_dot(index: int) -> MeshInstance3D:
+func get_or_create_dot(index: int,material:ShaderMaterial) -> MeshInstance3D:
 	if index >= _dots.size():
 		var dot = MeshInstance3D.new()
 		dot.mesh = dot_mesh
-		dot.material_override = dot_material
+		dot.material_override = material
 		dot.scale = Vector3.ONE * dot_size
 		dot.top_level = true # Frees the dot from the snake's local rotation
 		dot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -117,3 +119,10 @@ func get_or_create_dot(index: int) -> MeshInstance3D:
 func hide_all_dots() -> void:
 	for dot in _dots:
 		dot.hide()
+
+func set_material_property(powerup:Powerup3d) -> void:
+	if not dot_material:
+		return
+	
+	dot_material.set_shader_parameter("center_color", powerup.center_color)
+	dot_material.set_shader_parameter("edge_color", powerup.edge_color)
