@@ -11,17 +11,15 @@ screen_cover = NodePath("ColorRect")
 
 [node name="DebugPanel" type="PanelContainer" parent="." unique_id=1137802587 node_paths=PackedStringArray("property_container")]
 custom_minimum_size = Vector2(150, 0)
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -75.0
-offset_top = 10.0
-offset_right = 75.0
-offset_bottom = 50.0
-grow_horizontal = 2
+anchors_preset = -1
+anchor_left = 0.008680556
+anchor_top = 0.015432099
+anchor_right = 0.1388889
+anchor_bottom = 0.07716049
 script = ExtResource("2_3k4xc")
 property_container = NodePath("MarginContainer/VBoxContainer")
 metadata/_custom_type_script = "uid://d2a6xwi8etvuh"
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="DebugPanel" unique_id=1475041133]
 layout_mode = 2

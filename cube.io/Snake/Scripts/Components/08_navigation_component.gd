@@ -31,7 +31,8 @@ func get_nearest_node(origin: Vector3, nodes: Array[Node]) -> Node3D:
 	var nearest: Node3D = null
 	var min_dist = INF
 	for node in nodes:
-		if node is Node3D:
+		var powerup_state = node is Powerup3d and node.current_state == Powerup3d.State.IDLE
+		if node is Node3D and powerup_state:
 			var dist = origin.distance_to(node.global_position)
 			if dist < min_dist:
 				min_dist = dist
