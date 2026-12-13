@@ -17,7 +17,7 @@ size = Vector3(0.45, 0.45, 0.45)
 material = ExtResource("4_o60ps")
 size = Vector3(0.1, 0.1, 0.1)
 
-[node name="stasis" type="Area3D" unique_id=742358252 node_paths=PackedStringArray("particles", "powerup_mesh")]
+[node name="stasis" type="Area3D" unique_id=742358252 node_paths=PackedStringArray("particles", "powerup_mesh") groups=["powerups"]]
 script = ExtResource("1_wdk31")
 ability = SubResource("Resource_lk2j4")
 particles = NodePath("GPUParticles3D")

@@ -9,13 +9,83 @@ class_name NavigationComponent extends Node3D
 
 var _dots: Array[MeshInstance3D] = []
 
+var _powerup_materials: Dictionary = {}
+var _target_powerup_type: StringName = &""
+var _active_dot_material: ShaderMaterial
+
+func _ready() -> void:
+	_active_dot_material = dot_material
+
+func _get_powerup_type_key(powerup: Powerup3d) -> StringName:
+	if powerup.ability != null:
+		var ability_script := powerup.ability.get_script() as Script
+		if ability_script != null and not ability_script.resource_path.is_empty():
+			return StringName(ability_script.resource_path)
+	if not powerup.scene_file_path.is_empty():
+		return StringName(powerup.scene_file_path)
+	return &""
+
+func _cache_powerup_material(powerup: Powerup3d, type_key: StringName) -> void:
+	if _powerup_materials.has(type_key):
+		return
+	if not (powerup.powerup_mesh is GeometryInstance3D):
+		push_error("Powerup '%s' must have a GeometryInstance3D powerup_mesh." % powerup.name)
+		return
+
+	var geometry := powerup.powerup_mesh as GeometryInstance3D
+	var source_material := geometry.get_active_material(0) as ShaderMaterial
+	if source_material == null:
+		push_error("Powerup '%s' must have a ShaderMaterial on surface 0." % powerup.name)
+		return
+
+	var material := source_material.duplicate() as ShaderMaterial
+	if material == null:
+		push_error("Could not duplicate the navigation material for powerup '%s'." % powerup.name)
+		return
+	_powerup_materials[type_key] = material
+
+func _sync_powerup_materials(powerups: Array[Node]) -> void:
+	var active_types: Dictionary = {}
+	for node in powerups:
+		if not (node is Powerup3d) or not node.is_node_ready():
+			continue
+		var powerup := node as Powerup3d
+		var type_key := _get_powerup_type_key(powerup)
+		if type_key.is_empty():
+			push_error("Powerup '%s' needs an ability script or scene path to identify its type." % powerup.name)
+			continue
+		active_types[type_key] = true
+		_cache_powerup_material(powerup, type_key)
+
+	for type_key in _powerup_materials.keys():
+		if active_types.has(type_key):
+			continue
+		var removed_material := _powerup_materials[type_key] as ShaderMaterial
+		_powerup_materials.erase(type_key)
+		if _active_dot_material == removed_material:
+			_target_powerup_type = &""
+			_active_dot_material = dot_material
+			for dot in _dots:
+				if dot.material_override == removed_material:
+					dot.material_override = dot_material
+
+func _select_powerup_material(powerup: Powerup3d) -> bool:
+	var type_key := _get_powerup_type_key(powerup)
+	if not _powerup_materials.has(type_key):
+		return false
+	if type_key != _target_powerup_type:
+		_target_powerup_type = type_key
+		_active_dot_material = _powerup_materials[type_key] as ShaderMaterial
+		for dot in _dots:
+			dot.material_override = _active_dot_material
+	return true
 
 func process_navigation(body: CharacterBody3D, cell_size: float) -> void:
 	if not allow_nav :
 		hide_all_dots()
-		_dots.clear()
 		return
 	var powerups = get_tree().get_nodes_in_group("powerups")
+	_sync_powerup_materials(powerups)
 	if powerups.is_empty():
 		hide_all_dots()
 		return
@@ -40,8 +110,10 @@ func get_nearest_node(origin: Vector3, nodes: Array[Node]) -> Node3D:
 	return nearest
 
 func draw_grid_route(body: CharacterBody3D, target: Node3D, cell_size: float) -> void:
-	if target is Powerup3d:
-		set_material_property(target)
+	var powerup := target as Powerup3d
+	if powerup == null or not _select_powerup_material(powerup):
+		hide_all_dots()
+		return
 	# 1. Setup the starting coordinates
 	var current_cell = Global.snap_to_grid(body.global_position)
 	var target_cell = Global.snap_to_grid(target.global_position)
@@ -93,7 +165,7 @@ func draw_grid_route(body: CharacterBody3D, target: Node3D, cell_size: float) ->
 		var num_dots_in_segment = max(1, int(segment_length / dot_spacing))
 		
 		for j in range(num_dots_in_segment):
-			var dot = get_or_create_dot(active_dot_index,dot_material)
+			var dot = get_or_create_dot(active_dot_index, _active_dot_material)
 			var fraction = float(j) / float(num_dots_in_segment)
 			dot.global_position = p1.lerp(p2, fraction)
 			dot.show()
@@ -119,10 +191,3 @@ func get_or_create_dot(index: int,material:ShaderMaterial) -> MeshInstance3D:
 func hide_all_dots() -> void:
 	for dot in _dots:
 		dot.hide()
-
-func set_material_property(powerup:Powerup3d) -> void:
-	if not dot_material:
-		return
-	
-	dot_material.set_shader_parameter("center_color", powerup.center_color)
-	dot_material.set_shader_parameter("edge_color", powerup.edge_color)
