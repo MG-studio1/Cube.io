@@ -10,7 +10,7 @@ func _input(event: InputEvent) -> void:
 		visible = !visible
 
 func add_property(title:String,value,order:int) -> void:
-	if not property_container:
+	if not visible or not property_container:
 		return
 	var target
 	target = property_container.find_child(title,true,false)

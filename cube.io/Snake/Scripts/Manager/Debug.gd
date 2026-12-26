@@ -5,7 +5,8 @@ class_name SnakeDebug
 
 
 func _process(_delta: float) -> void:
-	if not allow_debug:return
+	if not allow_debug or not ActiveScreen.debug_panel.visible:
+		return
 	
 	if length_tracker_component:
 		ActiveScreen.debug_panel.add_property("CurrentLength",length_tracker_component.current_length,4)

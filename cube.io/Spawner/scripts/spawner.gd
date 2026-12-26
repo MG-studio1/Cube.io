@@ -7,7 +7,7 @@ class_name Spawner
 @export var max_grid:Vector3 = Vector3(21.5,21.5,21.5)
 @export_group("Spawning_Object")
 @export var spawn_pool: Array[SpawnItem] = [] 
-@export var initial_spawn_count: int = 100
+@export var initial_spawn_count: int = 75
 @export var max_spawnable_objects: int = 75
 @export var spawn_interval: float = 2.5 
 
@@ -66,6 +66,8 @@ func generate_base_grid() -> void:
 	base_grid.resize(index)     # Chop off any empty trailing Vector3(0,0,0) slots 
 
 func spawn_object() -> void:
+	if active_spawned_objects.size() >= max_spawnable_objects:
+		return
 	var choosen_item:PackedScene = choose_random_item()
 	if not choosen_item:
 		return

@@ -16,11 +16,12 @@ func check_self_bite(head_position: Vector3, active_segments: Array[Node3D], cel
 	if active_segments.size() <= start_index:
 		return
 	var death_distance = cell_size * bite_tolerance
+	var death_distance_squared = death_distance * death_distance
 	for i in range(start_index, active_segments.size()):
 		var segment = active_segments[i]
 		if is_instance_valid(segment):
-			var dist = head_position.distance_to(segment.global_position)
-			if dist < death_distance:
+			var offset = head_position - segment.global_position
+			if offset.length_squared() < death_distance_squared:
 				trigger_death("index_0")
 				return
 

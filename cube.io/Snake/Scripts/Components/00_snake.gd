@@ -31,6 +31,9 @@ var cell_size: float = Global.cell_size:
 			segment_component.update_segment_properties(speed, cell_size)
 
 var cells_traveled: int = 0
+var _segment_properties_initialized: bool = false
+var _last_segment_speed: float = 0.0
+var _last_segment_cell_size: float = 0.0
 
 func _ready() -> void:
 	if Global.player == null:
@@ -64,9 +67,14 @@ func _physics_process(delta: float) -> void:
 	
 	if speed_metric_component and segment_component and length_tracker_component:
 		speed = speed_metric_component.process_speed(delta,length_tracker_component.current_length)
-		segment_component.update_segment_properties(speed,cell_size)
+		if not _segment_properties_initialized or speed != _last_segment_speed or cell_size != _last_segment_cell_size:
+			segment_component.update_segment_properties(speed, cell_size)
+			_last_segment_speed = speed
+			_last_segment_cell_size = cell_size
+			_segment_properties_initialized = true
 	
-	ActiveScreen.debug_panel.add_property("Snake_Speed",speed,2)
+	if ActiveScreen.debug_panel.visible:
+		ActiveScreen.debug_panel.add_property("Snake_Speed", speed, 2)
 	
 	if segment_component:
 		segment_component.process_segment_interpolation(delta)

@@ -12,6 +12,9 @@ var _dots: Array[MeshInstance3D] = []
 var _powerup_materials: Dictionary = {}
 var _target_powerup_type: StringName = &""
 var _active_dot_material: ShaderMaterial
+var _navigation_update_time: float = 0.0
+var _cached_powerups: Array[Node] = []
+var _nav_refresh_interval: float = 0.12
 
 func _ready() -> void:
 	_active_dot_material = dot_material
@@ -47,7 +50,7 @@ func _cache_powerup_material(powerup: Powerup3d, type_key: StringName) -> void:
 func _sync_powerup_materials(powerups: Array[Node]) -> void:
 	var active_types: Dictionary = {}
 	for node in powerups:
-		if not (node is Powerup3d) or not node.is_node_ready():
+		if not is_instance_valid(node) or not (node is Powerup3d) or not node.is_node_ready():
 			continue
 		var powerup := node as Powerup3d
 		var type_key := _get_powerup_type_key(powerup)
@@ -70,6 +73,8 @@ func _sync_powerup_materials(powerups: Array[Node]) -> void:
 					dot.material_override = dot_material
 
 func _select_powerup_material(powerup: Powerup3d) -> bool:
+	if not is_instance_valid(powerup):
+		return false
 	var type_key := _get_powerup_type_key(powerup)
 	if not _powerup_materials.has(type_key):
 		return false
@@ -84,13 +89,21 @@ func process_navigation(body: CharacterBody3D, cell_size: float) -> void:
 	if not allow_nav :
 		hide_all_dots()
 		return
-	var powerups = get_tree().get_nodes_in_group("powerups")
-	_sync_powerup_materials(powerups)
-	if powerups.is_empty():
+	_navigation_update_time -= 1.0 / Engine.physics_ticks_per_second
+	if _navigation_update_time <= 0.0:
+		_navigation_update_time = _nav_refresh_interval
+		_cached_powerups = get_tree().get_nodes_in_group("powerups")
+		var valid_powerups: Array[Node] = []
+		for node in _cached_powerups:
+			if is_instance_valid(node):
+				valid_powerups.append(node)
+		_cached_powerups = valid_powerups
+		_sync_powerup_materials(_cached_powerups)
+	if _cached_powerups.is_empty():
 		hide_all_dots()
 		return
 		
-	var nearest = get_nearest_node(body.global_position, powerups)
+	var nearest = get_nearest_node(body.global_position, _cached_powerups)
 	if not nearest:
 		hide_all_dots()
 		return
@@ -101,8 +114,10 @@ func get_nearest_node(origin: Vector3, nodes: Array[Node]) -> Node3D:
 	var nearest: Node3D = null
 	var min_dist = INF
 	for node in nodes:
-		var powerup_state = node is Powerup3d and node.current_state == Powerup3d.State.IDLE
-		if node is Node3D and powerup_state:
+		if not is_instance_valid(node) or not (node is Powerup3d):
+			continue
+		var powerup := node as Powerup3d
+		if powerup.current_state == Powerup3d.State.IDLE:
 			var dist = origin.distance_to(node.global_position)
 			if dist < min_dist:
 				min_dist = dist
@@ -110,6 +125,9 @@ func get_nearest_node(origin: Vector3, nodes: Array[Node]) -> Node3D:
 	return nearest
 
 func draw_grid_route(body: CharacterBody3D, target: Node3D, cell_size: float) -> void:
+	if not is_instance_valid(target):
+		hide_all_dots()
+		return
 	var powerup := target as Powerup3d
 	if powerup == null or not _select_powerup_material(powerup):
 		hide_all_dots()

@@ -73,7 +73,8 @@ func amputate_segments(count: int) -> void:
 func process_segment_interpolation(delta: float) -> void:
 	for segment in active_segments:
 		if is_instance_valid(segment) and segment.is_moving:
-			var distance_to_target = segment.global_position.distance_to(segment.target_position)
+			var to_target = segment.target_position - segment.global_position
+			var distance_to_target = to_target.length()
 			var step = segment.speed * delta
 			
 			if step >= distance_to_target:

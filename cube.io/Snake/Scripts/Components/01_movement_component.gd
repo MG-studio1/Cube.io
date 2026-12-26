@@ -14,15 +14,18 @@ func initialize(body: CharacterBody3D, cell_size: float) -> void:
 	target_cell = current_cell + (forward_dir * cell_size)
 
 func process_movement(delta: float, body: CharacterBody3D, speed: float, cell_size: float) -> void:
-	if is_at_cell(body.global_position, speed, delta):
+	var to_target = target_cell - body.global_position
+	var distance = to_target.length_squared()
+	var step = speed * delta
+	if distance <= step * step:
 		snap_to_cell(body, cell_size)
-	else:
-		var direction = (target_cell - body.global_position).normalized()
-		body.velocity = direction * speed
-		body.move_and_slide()
-		
-		if body.get_slide_collision_count() > 0:
-			wall_collision_detected.emit()
+		return
+
+	body.velocity = to_target / sqrt(distance) * speed
+	body.move_and_slide()
+
+	if body.get_slide_collision_count() > 0:
+		wall_collision_detected.emit()
 
 func is_at_cell(current_pos: Vector3, speed: float, delta: float) -> bool:
 	return (speed * delta) >= current_pos.distance_to(target_cell)
