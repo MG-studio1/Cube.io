@@ -4,4 +4,5 @@ class_name Overclock extends Ability
 
 
 func payload(body:Snake) -> void:
+	body.powerup_collected.emit("overclock")
 	body.apply_speed.emit(speed_amount)

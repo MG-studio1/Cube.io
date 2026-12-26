@@ -4,6 +4,7 @@ signal on_cell_reached(cell:Vector3)
 signal apply_speed(new_speed:float)
 signal apply_deceleration
 signal grow_segment
+signal powerup_collected(powerup_name:String)
 
 @export_group("Components")
 @export var grid_movement: MovementComponent
@@ -15,6 +16,7 @@ signal grow_segment
 @export var nav_assist_component: NavigationComponent
 @export var speed_metric_component: SpeedMetricComponent
 @export var length_tracker_component: LengthTrackerComponent
+@export var consumption_tracker_component: ConsumptionTracker
 
 @export_group("Body Properties")
 @export var speed: float = 2.0:
@@ -44,6 +46,8 @@ func _ready() -> void:
 	grow_segment.connect(segment_grow)
 	apply_speed.connect(apply_speed_boost)
 	apply_deceleration.connect(_apply_deceleration)
+	if consumption_tracker_component:
+		powerup_collected.connect(consumption_tracker_component.on_consumable_collected)
 
 func components_reload():
 	if health_component:

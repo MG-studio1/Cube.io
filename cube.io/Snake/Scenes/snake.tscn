@@ -15,11 +15,12 @@
 [ext_resource type="Script" uid="uid://lgcqt2hk3uxs" path="res://Camera/camera_pivot.gd" id="11_vqpxr"]
 [ext_resource type="Script" uid="uid://c7faw0s4dpxe1" path="res://Snake/Scripts/Manager/Debug.gd" id="14_s6m3q"]
 [ext_resource type="Script" uid="uid://j172w8tm2f50" path="res://Snake/Scripts/Manager/length_tracker.gd" id="15_1p70b"]
+[ext_resource type="Script" uid="uid://dfbw6mlpf7wd0" path="res://Snake/Scripts/Manager/consumption_tracker.gd" id="15_s6m3q"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cv3l0"]
 points = PackedVector3Array(0.25, 0.25, 0.1792776, 0.25, 0.19865897, 0.25, 0.25, 0.25, -0.17932655, 0.1792776, 0.25, 0.25, 0.25, -0.19919734, 0.25, 0.25, 0.19914839, -0.25, 0.1792776, 0.25, -0.25, -0.17932655, 0.25, 0.25, 0.25, -0.25, 0.1792776, 0.1792776, -0.25, 0.25, 0.25, -0.18426977, -0.25, -0.17932655, 0.25, -0.25, -0.25, 0.25, 0.1792776, -0.25, 0.19914839, 0.25, 0.25, -0.25, -0.17232773, -0.17932655, -0.25, 0.25, 0.18627644, -0.25, -0.25, -0.25, 0.19914839, -0.25, -0.25, 0.25, -0.17932655, -0.25, -0.19919734, 0.25, -0.25, -0.25, 0.1792776, -0.17232773, -0.25, -0.25, -0.25, -0.19425412, -0.25, -0.25, -0.25, -0.18632537)
 
-[node name="snake" type="CharacterBody3D" unique_id=2066371029 node_paths=PackedStringArray("grid_movement", "segment_component", "input_component", "health_component", "vfx_component", "audio_component", "nav_assist_component", "speed_metric_component", "length_tracker_component")]
+[node name="snake" type="CharacterBody3D" unique_id=2066371029 node_paths=PackedStringArray("grid_movement", "segment_component", "input_component", "health_component", "vfx_component", "audio_component", "nav_assist_component", "speed_metric_component", "length_tracker_component", "consumption_tracker_component")]
 script = ExtResource("1_7erqe")
 grid_movement = NodePath("components/MovementComponent")
 segment_component = NodePath("components/SegmentComponent")
@@ -30,6 +31,7 @@ audio_component = NodePath("components/SFXComponent")
 nav_assist_component = NodePath("components/NavigationComponent")
 speed_metric_component = NodePath("components/SpeedMetricComponent")
 length_tracker_component = NodePath("components/LengthTrackerComponent")
+consumption_tracker_component = NodePath("components/ConsumptionTracker")
 metadata/_custom_type_script = "uid://5af8cvp8vlre"
 
 [node name="collision_shape" type="CollisionShape3D" parent="." unique_id=1272953117]
@@ -90,6 +92,10 @@ metadata/_custom_type_script = "uid://c7faw0s4dpxe1"
 [node name="LengthTrackerComponent" type="Node" parent="components" unique_id=1934237527]
 script = ExtResource("15_1p70b")
 metadata/_custom_type_script = "uid://j172w8tm2f50"
+
+[node name="ConsumptionTracker" type="Node" parent="components" unique_id=244989652]
+script = ExtResource("15_s6m3q")
+metadata/_custom_type_script = "uid://dfbw6mlpf7wd0"
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=285532102 node_paths=PackedStringArray("target", "camera")]
 script = ExtResource("11_vqpxr")
