@@ -1,3 +1,4 @@
+@tool
 class_name CarouselContainer
 extends Node2D
 
@@ -24,12 +25,56 @@ var touch_start_x: float = 0.0
 var is_touching: bool = false
 
 var active_tween: Tween
+var _editor_signature: String = ""
+
+func _enter_tree() -> void:
+	if Engine.is_editor_hint():
+		set_process(true)
+		call_deferred("_refresh_editor_preview")
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		_refresh_editor_preview()
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		set_process(true)
+		call_deferred("_refresh_editor_preview")
+		return
+
 	await get_tree().process_frame
 	_connect_card_clicks()
 	update_carousel_visuals(0.0) # Instant setup on load without animation
 	focus_active_item()
+
+func _refresh_editor_preview() -> void:
+	if not is_inside_tree() or not position_offset_node:
+		return
+
+	var signature := "%d|%d|%f|%f|%f|%f|%f|%f|%f|%f|%f|%f|%f" % [
+		position_offset_node.get_child_count(),
+		selected_index,
+		spacing,
+		wraparound_radius,
+		wraparound_height,
+		opacity_strength,
+		scale_strength,
+		scale_min,
+		animation_duration,
+		swipe_threshold,
+		float(infinite_loop),
+		float(wraparound_enabled),
+		float(follow_button_focus),
+	]
+	for child in position_offset_node.get_children():
+		if child is Control:
+			signature += "|%d:%f:%f" % [child.get_index(), child.size.x, child.size.y]
+
+	if signature == _editor_signature:
+		return
+
+	_editor_signature = signature
+	update_carousel_visuals(0.0)
 
 ## Automatically connects click/press events on all child buttons/controls
 func _connect_card_clicks() -> void:
@@ -55,8 +100,10 @@ func update_carousel_visuals(duration: float = animation_duration) -> void:
 	
 	if active_tween and active_tween.is_running():
 		active_tween.kill()
-		
-	active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	var editor_preview := Engine.is_editor_hint()
+	if not editor_preview:
+		active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	
 	for i in position_offset_node.get_children():
 		var dist_from_center: float = float(i.get_index() - selected_index)
@@ -86,16 +133,25 @@ func update_carousel_visuals(duration: float = animation_duration) -> void:
 			target_pos = Vector2(target_x, target_y)
 		
 		# 1. Animate Position
-		active_tween.tween_property(i, "position", target_pos, duration)
+		if editor_preview:
+			i.position = target_pos
+		else:
+			active_tween.tween_property(i, "position", target_pos, duration)
 		
 		# 2. Animate Scale (Shrinking side items)
 		i.pivot_offset = i.size / 2.0
 		var target_scale = clamp(1.0 - (scale_strength * abs(dist_from_center)), scale_min, 1.0)
-		active_tween.tween_property(i, "scale", Vector2.ONE * target_scale, duration)
+		if editor_preview:
+			i.scale = Vector2.ONE * target_scale
+		else:
+			active_tween.tween_property(i, "scale", Vector2.ONE * target_scale, duration)
 		
 		# 3. Animate Opacity (Fading side items)
 		var target_opacity = clamp(1.0 - (opacity_strength * abs(dist_from_center)), 0.0, 1.0)
-		active_tween.tween_property(i, "modulate:a", target_opacity, duration)
+		if editor_preview:
+			i.modulate = Color(i.modulate.r, i.modulate.g, i.modulate.b, target_opacity)
+		else:
+			active_tween.tween_property(i, "modulate:a", target_opacity, duration)
 		
 		# 4. Managing Depth, Z-Index, and Clicks
 		if i.get_index() == selected_index:
@@ -112,9 +168,14 @@ func update_carousel_visuals(duration: float = animation_duration) -> void:
 	if not (wraparound_enabled or infinite_loop):
 		var selected_child = position_offset_node.get_child(selected_index)
 		if selected_child:
-			target_offset_x = -(selected_child.position.x + selected_child.size.x / 2.0)
-			
-	active_tween.tween_property(position_offset_node, "position:x", target_offset_x, duration)
+			var selected_width = selected_child.size.x
+			var selected_target_x = -(selected_width / 2.0)
+			target_offset_x = -selected_target_x
+
+	if editor_preview:
+		position_offset_node.position.x = target_offset_x
+	else:
+		active_tween.tween_property(position_offset_node, "position:x", target_offset_x, duration)
 
 func left() -> void:
 	var child_count = position_offset_node.get_child_count()

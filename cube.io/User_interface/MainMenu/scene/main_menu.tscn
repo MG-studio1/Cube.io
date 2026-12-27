@@ -5,13 +5,15 @@
 
 [node name="MainMenu" type="Control" unique_id=1388829852 node_paths=PackedStringArray("start_btn", "quit_btn")]
 layout_mode = 3
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -110.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 script = ExtResource("1_jxmlj")
 start_btn = NodePath("pos_offset_node/start")
 quit_btn = NodePath("pos_offset_node/quit")
@@ -19,53 +21,72 @@ gameplay_scene_path = "uid://2ff81hrgnr28"
 
 [node name="pos_offset_node" type="Control" parent="." unique_id=161836945]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="start" type="Button" parent="pos_offset_node" unique_id=1883447729]
+z_index = 10
 custom_minimum_size = Vector2(200, 150)
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = -100.0
+offset_top = -75.0
+offset_right = 100.0
+offset_bottom = 75.0
+pivot_offset = Vector2(100, 75)
 text = "Start"
 
 [node name="settings" type="Button" parent="pos_offset_node" unique_id=1505325822]
+modulate = Color(1, 1, 1, 0.5)
+z_index = 9
 custom_minimum_size = Vector2(200, 150)
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 333.0127
+offset_top = -75.0
+offset_right = 533.0127
+offset_bottom = 75.0
+scale = Vector2(0.75, 0.75)
+pivot_offset = Vector2(100, 75)
+focus_mode = 0
 text = "Settings"
 
 [node name="scoreboard" type="Button" parent="pos_offset_node" unique_id=1964416809]
+modulate = Color(1, 1, 1, 0)
+z_index = 8
 custom_minimum_size = Vector2(200, 150)
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = -100.0
+offset_top = -75.0
+offset_right = 100.0
+offset_bottom = 75.0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(100, 75)
+focus_mode = 0
 text = "Scoreboard"
 
 [node name="quit" type="Button" parent="pos_offset_node" unique_id=256785336]
+modulate = Color(1, 1, 1, 0.5)
+z_index = 9
 custom_minimum_size = Vector2(200, 150)
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = -533.0127
+offset_top = -75.0
+offset_right = -333.0127
+offset_bottom = 75.0
+scale = Vector2(0.75, 0.75)
+pivot_offset = Vector2(100, 75)
+focus_mode = 0
 text = "Quit"
 
-[node name="CarouselContainer" type="Node2D" parent="." unique_id=747221062 node_paths=PackedStringArray("position_offset_node")]
+[node name="CarouselContainer" type="Node2D" parent="." unique_id=168040854 node_paths=PackedStringArray("position_offset_node")]
 script = ExtResource("1_sichn")
 infinite_loop = true
 wraparound_enabled = true
+wraparound_radius = 500.0
 wraparound_height = 0.0
-opacity_strength = 0.75
-scale_strength = 0.5
+animation_duration = 0.5
 follow_button_focus = true
 position_offset_node = NodePath("../pos_offset_node")
 metadata/_custom_type_script = "uid://dkavj5mribtox"
