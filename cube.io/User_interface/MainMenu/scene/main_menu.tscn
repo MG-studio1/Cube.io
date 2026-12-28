@@ -2,32 +2,47 @@
 
 [ext_resource type="Script" uid="uid://msl6k3qr78qu" path="res://User_interface/MainMenu/script/main_menu.gd" id="1_jxmlj"]
 [ext_resource type="Script" uid="uid://dkavj5mribtox" path="res://User_interface/components/carousel.gd" id="1_sichn"]
+[ext_resource type="PackedScene" uid="uid://bur6m0cbg2tdc" path="res://User_interface/panels/settings/scene/settings_panel.tscn" id="4_i8esp"]
+[ext_resource type="PackedScene" uid="uid://bcwpw0np7qe2d" path="res://User_interface/panels/scoreboard/scene/scoreboard_panel.tscn" id="4_ueiu4"]
 
-[node name="MainMenu" type="Control" unique_id=1388829852 node_paths=PackedStringArray("start_btn", "quit_btn")]
+[node name="MainMenu" type="Control" unique_id=1388829852 node_paths=PackedStringArray("start_btn", "quit_btn", "panels", "btn_panels", "menu_container", "carousel")]
 layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_top = -110.0
-offset_bottom = -110.0
-grow_horizontal = 2
-grow_vertical = 0
-script = ExtResource("1_jxmlj")
-start_btn = NodePath("pos_offset_node/start")
-quit_btn = NodePath("pos_offset_node/quit")
-gameplay_scene_path = "uid://2ff81hrgnr28"
-
-[node name="pos_offset_node" type="Control" parent="." unique_id=161836945]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jxmlj")
+start_btn = NodePath("menu_container/pos_offset_node/start")
+quit_btn = NodePath("menu_container/pos_offset_node/quit")
+gameplay_scene_path = "uid://2ff81hrgnr28"
+panels = [NodePath("SettingsPanel"), NodePath("ScoreboardPanel")]
+btn_panels = [NodePath("menu_container/pos_offset_node/settings"), NodePath("menu_container/pos_offset_node/scoreboard")]
+menu_container = NodePath("menu_container")
+carousel = NodePath("CarouselContainer")
 
-[node name="start" type="Button" parent="pos_offset_node" unique_id=1883447729]
+[node name="menu_container" type="Control" parent="." unique_id=2038004835]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -86.0
+offset_bottom = -86.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="pos_offset_node" type="Control" parent="menu_container" unique_id=161836945]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="start" type="Button" parent="menu_container/pos_offset_node" unique_id=1883447729]
 z_index = 10
 custom_minimum_size = Vector2(200, 150)
 layout_mode = 0
@@ -38,7 +53,7 @@ offset_bottom = 75.0
 pivot_offset = Vector2(100, 75)
 text = "Start"
 
-[node name="settings" type="Button" parent="pos_offset_node" unique_id=1505325822]
+[node name="settings" type="Button" parent="menu_container/pos_offset_node" unique_id=1505325822]
 modulate = Color(1, 1, 1, 0.5)
 z_index = 9
 custom_minimum_size = Vector2(200, 150)
@@ -51,8 +66,9 @@ scale = Vector2(0.75, 0.75)
 pivot_offset = Vector2(100, 75)
 focus_mode = 0
 text = "Settings"
+metadata/panel_id = "settings"
 
-[node name="scoreboard" type="Button" parent="pos_offset_node" unique_id=1964416809]
+[node name="scoreboard" type="Button" parent="menu_container/pos_offset_node" unique_id=1964416809]
 modulate = Color(1, 1, 1, 0)
 z_index = 8
 custom_minimum_size = Vector2(200, 150)
@@ -65,8 +81,9 @@ scale = Vector2(0.5, 0.5)
 pivot_offset = Vector2(100, 75)
 focus_mode = 0
 text = "Scoreboard"
+metadata/panel_id = "scoreboard"
 
-[node name="quit" type="Button" parent="pos_offset_node" unique_id=256785336]
+[node name="quit" type="Button" parent="menu_container/pos_offset_node" unique_id=256785336]
 modulate = Color(1, 1, 1, 0.5)
 z_index = 9
 custom_minimum_size = Vector2(200, 150)
@@ -88,5 +105,18 @@ wraparound_radius = 500.0
 wraparound_height = 0.0
 animation_duration = 0.5
 follow_button_focus = true
-position_offset_node = NodePath("../pos_offset_node")
+position_offset_node = NodePath("../menu_container/pos_offset_node")
 metadata/_custom_type_script = "uid://dkavj5mribtox"
+
+[node name="SettingsPanel" parent="." unique_id=322118824 instance=ExtResource("4_i8esp")]
+visible = false
+layout_mode = 1
+offset_left = 0.4800005
+offset_top = -0.20000076
+offset_right = 0.47998047
+offset_bottom = -0.2000122
+
+[node name="ScoreboardPanel" parent="." unique_id=1073570098 instance=ExtResource("4_ueiu4")]
+visible = false
+layout_mode = 1
+metadata/panel_id = "scoreboard"

@@ -23,6 +23,7 @@ extends Node2D
 var touch_start_pos: Vector2
 var touch_start_x: float = 0.0
 var is_touching: bool = false
+var input_enabled: bool = true
 
 var active_tween: Tween
 var _editor_signature: String = ""
@@ -209,9 +210,13 @@ func focus_active_item() -> void:
 		active_child.focus_mode = Control.FOCUS_ALL
 		active_child.grab_focus()
 
-
+func set_input_enabled(enabled: bool) -> void:
+	input_enabled = enabled
+	set_process_unhandled_input(enabled)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not input_enabled:
+		return
 	if !position_offset_node or position_offset_node.get_child_count() == 0:
 		return
 	
