@@ -5,6 +5,7 @@ signal apply_speed(new_speed:float)
 signal apply_deceleration
 signal grow_segment
 signal powerup_collected(powerup_name:String)
+signal speed_updated(new_speed: float)
 
 @export_group("Components")
 @export var grid_movement: MovementComponent
@@ -21,9 +22,12 @@ signal powerup_collected(powerup_name:String)
 @export_group("Body Properties")
 @export var speed: float = 2.0:
 	set(new_speed):
+		var speed_changed: bool = not is_equal_approx(speed, new_speed)
 		speed = new_speed
 		if is_inside_tree() and segment_component:
 			segment_component.update_segment_properties(speed, cell_size)
+		if speed_changed and is_inside_tree():
+			speed_updated.emit(speed)
 
 
 var cell_size: float = Global.cell_size:

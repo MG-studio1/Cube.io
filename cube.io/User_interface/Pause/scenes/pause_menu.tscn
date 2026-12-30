@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://om7yia1gq26d" path="res://User_interface/Pause/scripts/pause_manager.gd" id="1_j0gnp"]
 [ext_resource type="Texture2D" uid="uid://dgg2c831n8lar" path="res://Assets/icons/pause.png" id="2_28pg7"]
 [ext_resource type="Script" uid="uid://djl4w4r65bbrr" path="res://User_interface/Pause/scripts/pause_menu.gd" id="3_7kt5a"]
+[ext_resource type="Script" uid="uid://meqkdsmypa5f" path="res://test.gd" id="4_gchr0"]
 
 [node name="pause_menu" type="CanvasLayer" unique_id=1076876423 node_paths=PackedStringArray("pause_btn", "screen_dimmer", "countdown_label", "pause_menu")]
 layer = 2
@@ -113,3 +114,19 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 20
 text = "Mainmenu"
+
+[node name="ConsumptionHud" type="Control" parent="." unique_id=1731551195 node_paths=PackedStringArray("list_row")]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_gchr0")
+dot_size = 6.0
+list_row = NodePath("HBoxContainer")
+metadata/_custom_type_script = "uid://meqkdsmypa5f"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ConsumptionHud" unique_id=51312462]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

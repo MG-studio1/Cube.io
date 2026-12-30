@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dp7t0k15crp0a" path="res://User_interface/Pause/scenes/pause_menu.tscn" id="8_nfkkc"]
 [ext_resource type="Resource" uid="uid://c4kmidxolbuv0" path="res://Spawner/res_data/purge.tres" id="8_xpk4i"]
 [ext_resource type="PackedScene" uid="uid://b1hcoak14cli1" path="res://User_interface/Gameover/scenes/gameover_menu.tscn" id="9_kf15k"]
+[ext_resource type="PackedScene" uid="uid://dhucbhh2ml8yp" path="res://User_interface/hud/scene/hud.tscn" id="10_kwjkv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6hy35"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -41,3 +42,6 @@ metadata/_custom_type_script = "uid://usaehmnc7jxe"
 
 [node name="gameover_menu" parent="." unique_id=245269364 instance=ExtResource("9_kf15k")]
 layer = 3
+
+[node name="HUD" parent="." unique_id=1206320677 node_paths=PackedStringArray("snake") instance=ExtResource("10_kwjkv")]
+snake = NodePath("../snake")

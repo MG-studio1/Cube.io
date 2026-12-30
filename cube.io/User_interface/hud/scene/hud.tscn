@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dhucbhh2ml8yp"]
+
+[ext_resource type="Script" uid="uid://cdmghhipqq44r" path="res://User_interface/hud/script/hud.gd" id="1_1lp7u"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1206320677 node_paths=PackedStringArray("item_container")]
+script = ExtResource("1_1lp7u")
+item_container = NodePath("HBoxContainer")
+size_tween_duration = 1.0
+metric_width = 55.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=681985734]
+offset_right = 40.0
+offset_bottom = 40.0
